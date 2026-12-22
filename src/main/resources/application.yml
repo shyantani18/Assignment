@@ -1,0 +1,46 @@
+spring:
+  application:
+    name: talentflow-candidate-service
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/talentflow}
+    username: ${DB_USERNAME:talentflow}
+    password: ${DB_PASSWORD:talentflow}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: ${DB_POOL_SIZE:10}
+      minimum-idle: 2
+      connection-timeout: 5000
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: ${JPA_DDL_AUTO:validate}
+    properties:
+      hibernate:
+        jdbc:
+          batch_size: 25
+          time_zone: UTC
+        order_inserts: true
+        order_updates: true
+        format_sql: false
+
+  sql:
+    init:
+      mode: ${SQL_INIT_MODE:never}
+      schema-locations: classpath:db/schema.sql
+      data-locations: classpath:db/seed.sql
+
+server:
+  port: ${PORT:8080}
+  error:
+    include-message: never
+    include-binding-errors: never
+    include-stacktrace: never
+
+logging:
+  level:
+    root: INFO
+    com.talentflow.candidates: ${APP_LOG_LEVEL:INFO}
+  pattern:
+    console: "%d{yyyy-MM-dd'T'HH:mm:ss.SSSXXX} %-5level [%thread] [req=%X{requestId:-none}] %logger{36} - %msg%n"

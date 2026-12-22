@@ -1,0 +1,22 @@
+# Version control & docs
+.git
+.gitignore
+README.md
+docs/
+
+# Build output & local files
+target/
+logs/
+*.log
+.env
+.env.*
+
+# IDE / OS
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+.DS_Store
+Thumbs.db
