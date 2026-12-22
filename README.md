@@ -41,7 +41,7 @@ A RESTful backend service I built in **Java 17**, **Spring Boot 4.0.1**, **Sprin
 First, clone the repository:
 
 ```bash
-git clone https://github.com/shyantani18/assignment.git
+git clone https://github.com/shyantani18/Assignment.git
 cd assignment
 ```
 
